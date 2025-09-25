@@ -14,14 +14,12 @@ export default function Projects() {
       technologies: ["Laravel", "React", "Inertia.js", "MySQL", "TailwindCSS"],
       features: [
         "Système d'inscription complet",
-        "Gestion des participants",
-        "Interface d'administration",
-        "Authentification et rôles",
-        "Tableau de bord analytique"
+        "Gestion des participants"
       ],
       type: "Projet de Fin d'Études",
       period: "Avril 2025 – Septembre 2025",
-      category: "Application Web"
+      category: "Application Web",
+      githubLink: "https://github.com/Nassi-BAK/moukhayame"
     },
     {
       id: 2,
@@ -34,12 +32,13 @@ export default function Projects() {
         "Système de tirage aléatoire",
         "Interface admin intuitive",
         "Affichage des gagnants",
-        "Gestion des participants",
-        "Historique des tirages"
+        "Gestion des participants"
       ],
       type: "Projet Professionnel",
       period: "Avril 2025 – Septembre 2025",
-      category: "Application Web"
+      category: "Application Web",
+      githubLink: "https://github.com/Nassi-BAK/TIRAGE",
+      link: "https://estivage.foshalieutis.ma/"
     }
   ]
 
@@ -140,13 +139,16 @@ export default function Projects() {
                 {/* Action Buttons */}
                 <div className="flex gap-4 pt-4">
                   <Button className="gradient-bg hover:shadow-primary transition-all duration-300">
-                    <Github className="h-4 w-4 mr-2" />
+                    <a href={project.githubLink}><Github className="h-4 w-4 mr-2" /></a>
                     Voir le code
                   </Button>
-                  <Button variant="outline" className="hover-lift">
-                    <ExternalLink className="h-4 w-4 mr-2" />
-                    Voir le projet
-                  </Button>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer">
+  <Button variant="outline" className="hover-lift flex items-center">
+    <ExternalLink className="h-4 w-4 mr-2" />
+    Voir le projet
+  </Button>
+</a>
+
                 </div>
               </div>
             </div>

@@ -4,13 +4,14 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
+import emailjs from "emailjs-com"
 
 export default function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { toast } = useToast()
@@ -26,57 +27,41 @@ export default function Contact() {
     e.preventDefault()
     setIsSubmitting(true)
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      await emailjs.send(
+        "service_gh4elbg", // remplace par ton service ID
+        "template_2ppumam", // remplace par ton template ID
+        formData,
+        "aNZS_fC6ypFY6sX8A"   // remplace par ta clé publique
+      )
+
       toast({
-        title: "Message envoyé !",
+        title: "Message envoyé ✅",
         description: "Merci pour votre message. Je vous répondrai bientôt.",
       })
-      setFormData({ name: '', email: '', subject: '', message: '' })
+      setFormData({ name: "", email: "", subject: "", message: "" })
+    } catch (error) {
+      console.error("Erreur EmailJS :", error)
+      toast({
+        title: "Erreur ❌",
+        description: "Impossible d'envoyer le message. Réessayez plus tard.",
+        variant: "destructive",
+      })
+    } finally {
       setIsSubmitting(false)
-    }, 1000)
+    }
   }
 
   const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "nassimabakrime@gmail.com",
-      href: "mailto:nassimabakrime@gmail.com"
-    },
-    {
-      icon: Phone,
-      label: "Téléphone",
-      value: "0608101028",
-      href: "tel:0608101028"
-    },
-    {
-      icon: MapPin,
-      label: "Localisation",
-      value: "Oulfa, Casablanca, Maroc",
-      href: "#"
-    }
+    { icon: Mail, label: "Email", value: "nassimabakrime@gmail.com", href: "mailto:nassimabakrime@gmail.com" },
+    { icon: Phone, label: "Téléphone", value: "0608101028", href: "tel:0608101028" },
+    { icon: MapPin, label: "Localisation", value: "Oulfa, Casablanca, Maroc", href: "#" }
   ]
 
   const socialLinks = [
-    {
-      icon: Github,
-      label: "GitHub",
-      href: "#",
-      color: "hover:text-gray-600"
-    },
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      href: "#",
-      color: "hover:text-blue-600"
-    },
-    {
-      icon: Mail,
-      label: "Email",
-      href: "mailto:nassimabakrime@gmail.com",
-      color: "hover:text-red-600"
-    }
+    { icon: Github, label: "GitHub", href: "https://github.com/Nassi-BAK", color: "hover:text-gray-600" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/nassima-bakrime-218839254/", color: "hover:text-blue-600" },
+    { icon: Mail, label: "Email", href: "mailto:nassimabakrime@gmail.com", color: "hover:text-red-600" }
   ]
 
   return (
@@ -93,7 +78,7 @@ export default function Contact() {
 
         <div className="grid lg:grid-cols-2 gap-16">
           
-          {/* Contact Info */}
+          {/* Infos de contact */}
           <div className="space-y-8">
             <div>
               <h3 className="text-2xl font-semibold mb-6">Informations de contact</h3>
@@ -101,11 +86,7 @@ export default function Contact() {
                 {contactInfo.map((info, index) => {
                   const InfoIcon = info.icon
                   return (
-                    <a
-                      key={index}
-                      href={info.href}
-                      className="flex items-center p-4 skill-card rounded-lg hover:shadow-secondary transition-all duration-300 group"
-                    >
+                    <a key={index} href={info.href} className="flex items-center p-4 skill-card rounded-lg hover:shadow-secondary transition-all duration-300 group">
                       <div className="p-3 bg-gradient-primary/10 rounded-lg mr-4 group-hover:bg-gradient-primary/20 transition-colors">
                         <InfoIcon className="h-5 w-5 text-primary" />
                       </div>
@@ -119,19 +100,14 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Social Links */}
+            {/* Liens sociaux */}
             <div>
               <h3 className="text-xl font-semibold mb-4">Suivez-moi</h3>
               <div className="flex space-x-4">
                 {socialLinks.map((link, index) => {
                   const LinkIcon = link.icon
                   return (
-                    <a
-                      key={index}
-                      href={link.href}
-                      className={`p-3 bg-secondary/50 rounded-lg hover:shadow-secondary transition-all duration-300 hover-lift ${link.color}`}
-                      aria-label={link.label}
-                    >
+                    <a key={index} href={link.href} className={`p-3 bg-secondary/50 rounded-lg hover:shadow-secondary transition-all duration-300 hover-lift ${link.color}`} aria-label={link.label}>
                       <LinkIcon className="h-6 w-6" />
                     </a>
                   )
@@ -139,7 +115,7 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Quote */}
+            {/* Citation */}
             <div className="p-6 skill-card rounded-xl">
               <blockquote className="italic text-muted-foreground">
                 "Je suis toujours ouverte aux nouvelles opportunités et collaborations. 
@@ -149,88 +125,32 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Contact Form */}
+          {/* Formulaire de contact */}
           <div>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
-                    Nom complet
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Votre nom"
-                    className="w-full"
-                  />
+                  <label htmlFor="name" className="block text-sm font-medium mb-2">Nom complet</label>
+                  <Input id="name" name="name" type="text" required value={formData.name} onChange={handleChange} placeholder="Votre nom" className="w-full" />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
-                    Email
-                  </label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="votre@email.com"
-                    className="w-full"
-                  />
+                  <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
+                  <Input id="email" name="email" type="email" required value={formData.email} onChange={handleChange} placeholder="votre@email.com" className="w-full" />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                  Sujet
-                </label>
-                <Input
-                  id="subject"
-                  name="subject"
-                  type="text"
-                  required
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Sujet de votre message"
-                  className="w-full"
-                />
+                <label htmlFor="subject" className="block text-sm font-medium mb-2">Sujet</label>
+                <Input id="subject" name="subject" type="text" required value={formData.subject} onChange={handleChange} placeholder="Sujet de votre message" className="w-full" />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">
-                  Message
-                </label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Décrivez votre projet ou posez votre question..."
-                  className="w-full resize-none"
-                />
+                <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
+                <Textarea id="message" name="message" required rows={5} value={formData.message} onChange={handleChange} placeholder="Décrivez votre projet ou posez votre question..." className="w-full resize-none" />
               </div>
 
-              <Button
-                type="submit"
-                size="lg"
-                disabled={isSubmitting}
-                className="w-full gradient-bg hover:shadow-primary transition-all duration-300"
-              >
-                {isSubmitting ? (
-                  "Envoi en cours..."
-                ) : (
-                  <>
-                    <Send className="h-4 w-4 mr-2" />
-                    Envoyer le message
-                  </>
-                )}
+              <Button type="submit" size="lg" disabled={isSubmitting} className="w-full gradient-bg hover:shadow-primary transition-all duration-300">
+                {isSubmitting ? "Envoi en cours..." : (<><Send className="h-4 w-4 mr-2" /> Envoyer le message</>)}
               </Button>
             </form>
           </div>

@@ -39,12 +39,16 @@ export default function Header() {
     >
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <button 
-            onClick={() => scrollToSection('hero')}
-            className="text-xl font-bold text-gradient hover:scale-105 transition-transform"
-          >
-            Nassima Bakrime
-          </button>
+          <button
+  onClick={() => scrollToSection('hero')}
+  className="hover:scale-105 transition-transform"
+>
+  <img 
+    src="/logo1.png" 
+    alt="Nassima Bakrime Logo" 
+    className="h-10 w-auto"
+  />
+</button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">

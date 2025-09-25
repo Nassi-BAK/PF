@@ -55,13 +55,13 @@ export default function Hero() {
             {/* Social Links */}
             <div className="flex space-x-4">
               <Button variant="ghost" size="icon" className="hover-lift">
-                <Github className="h-5 w-5" />
+                <a href="https://github.com/Nassi-BAK"><Github className="h-5 w-5" /></a>
               </Button>
               <Button variant="ghost" size="icon" className="hover-lift">
-                <Linkedin className="h-5 w-5" />
+                <a href="https://www.linkedin.com/in/nassima-bakrime-218839254/"><Linkedin className="h-5 w-5" /></a>
               </Button>
               <Button variant="ghost" size="icon" className="hover-lift">
-                <Mail className="h-5 w-5" />
+                <a href="mailto:nassimabakrime@gmail.com"><Mail className="h-5 w-5" /></a>
               </Button>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function Hero() {
             <div className="relative">
               <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-primary/20 shadow-primary animate-float">
                 <img 
-                  src={profileImage} 
+                  src="/image.png" 
                   alt="Nassima Bakrime - Développeuse Full-Stack"
                   className="w-full h-full object-cover"
                 />
